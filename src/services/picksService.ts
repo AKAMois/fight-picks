@@ -4,7 +4,6 @@
   deleteDoc,
   doc,
   getDocs,
-  orderBy,
   query,
   serverTimestamp,
   Timestamp,
@@ -101,11 +100,12 @@ export async function listPicksByUser(userId: string): Promise<Pick[]> {
   const picksQuery = query(
     collection(db, PICKS_COLLECTION),
     where("userId", "==", userId),
-    orderBy("createdAt", "desc"),
   );
 
   const snapshot = await getDocs(picksQuery);
-  return snapshot.docs.map(mapPick);
+  return snapshot.docs
+    .map(mapPick)
+    .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
 }
 
 export async function updatePick(

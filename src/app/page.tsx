@@ -92,7 +92,8 @@ export default function Home() {
       try {
         const data = await listPicksByUser(userId);
         if (!cancelled) setPicks(data);
-      } catch {
+      } catch (err) {
+        console.error("Error carregant els pronòstics:", err);
         if (!cancelled) setError("No s'han pogut carregar els pronòstics.");
       } finally {
         if (!cancelled) setBusy(false);
